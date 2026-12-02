@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T19:01:09.912Z",
+  "generatedAt": "2026-12-02T20:00:00.000Z",
   "title": "Design System: Raza de acțiune a agentului economic",
   "extensions": {
     "colorMeta": {
@@ -371,13 +371,23 @@
       },
       {
         "name": "view-transition",
-        "value": "out .14s ease-in; in .25s ease +.05s, translateY(8px)",
+        "value": "header group stable (site-header); old root out .14s ease-in; new root in .25s ease +.05s from translateY(8px)",
         "purpose": "Cross-document page change; header keeps its own transition name."
       },
       {
         "name": "map-flight",
-        "value": "flyToBounds .9s, easeLinearity .2; overlay hidden while flying; zone grows 500ms; routes draw .45s, +15ms each (max 10)",
+        "value": "details rise .45s; flyToBounds .9s (padding 36, maxZoom 11), overlay hidden in flight; after moveend: zone grows from centre via setRadius 500ms ease-out cubic, routes draw .45s pathLength=1, 40ms + 15ms each (max 10); settles ~650ms after landing",
         "purpose": "Leaflet move to a footprint or a selected route."
+      },
+      {
+        "name": "row-to-route",
+        "value": "flyToBounds .9s (padding 48, maxZoom 12), overlay hidden in flight; route stroke to vermilion 6px",
+        "purpose": "Table row or route click."
+      },
+      {
+        "name": "mobile-nav",
+        "value": "clip-path inset(0 0 100% 0) → inset(0 0 -40px 0) .4s ease; hides after .35s",
+        "purpose": "Hamburger drop sheet under 760px."
       },
       {
         "name": "table-collapse",
@@ -512,7 +522,7 @@
     "rules": [
       {
         "name": "The Red Pencil Rule",
-        "body": "Vermilion marks; it never paints. It appears as lines, rings, small fills (buttons, the last stop, landing point) or an 8% wash, never as a section or panel background.",
+        "body": "Vermilion marks; it never paints. It appears as lines, rings, small fills (buttons, the last stop, landing point) or an 8% wash, never as a section or panel background. On any map (hero, callout, live map, empty-state drawing) it means only the selected route and the radius: ring, radius line, radius tag, zone hatch and the selected route's landing point.",
         "section": "colors"
       },
       {
@@ -568,7 +578,13 @@
       "**Don't** introduce a second typeface or system display faces; contrast comes from width and weight within Archivo.",
       "**Don't** round sheets; only controls (4px) and small printed marks (2px) have corners.",
       "**Don't** word anything as an accusation; a radius or unusual pattern is a starting point for questions, never proof.",
-      "**Don't** show OSM tiles at full saturation; they stay toned toward map paper so the footprint reads first."
+      "**Don't** show OSM tiles at full saturation; they stay toned toward map paper so the footprint reads first.",
+      "**Don't** use rows of icon cards, or glyph icons in place of conventional signs; explanations are legend entries with a drawn symbol.",
+      "**Don't** give the header glass, blur or translucency; it is opaque map paper with a double ink rule.",
+      "**Don't** lay a scrim or gradient over a map to make text legible; text sits on its own sheet (cartouche, legend, panel) or carries a paper halo.",
+      "**Don't** let a volume bar or any gauge run under text; the bar sits on its own line below the figure.",
+      "**Don't** let map labels or leader lines cross a route or the radius line; place them in open paper.",
+      "**Don't** show demonstration data without the \"Date demonstrative\" badge or the legend's \"date sintetice\" note."
     ]
   }
 }

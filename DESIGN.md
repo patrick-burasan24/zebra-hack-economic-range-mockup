@@ -155,6 +155,8 @@ Motion behaves like a survey being drawn: the depot is pinned, the radius is dra
 
 A cool, desaturated forest-plan palette: grey-green paper and ink, muted species tints, two survey inks and one red pencil.
 
+Measured contrast (WCAG): ink on paper 14.2:1 and on sheet 15.4:1; faded ink on paper 6.7:1, on sheet 7.2:1, on white 7.6:1 and on the vermilion wash 6.9:1; white on vermilion 5.2:1 and on pressed vermilion 6.6:1; pressed vermilion text on sheet 6.3:1; route blue-violet on white 9.2:1; stream blue on sheet 5.1:1; the footer's pale text on ink 11.1:1; the field placeholder on white 5.7:1. Vermilion itself as text on sheet is 4.9:1, so text-size vermilion uses mark-hi.
+
 ### Primary
 - **Red Pencil Vermilion** (mark): the selected route, the radius ring and radius tag, the primary call to action ("Intră în aplicație"), the focus ring, the current-page underline in the nav, link underlines, the inset-title rule and the last itinerary stop. Paired with white text at 5.2:1.
 - **Pressed Vermilion** (mark-hi): hover of the vermilion button, the destinatar badge, error text and the active row's volume figure. Darker for text-size legibility.
@@ -180,7 +182,7 @@ A cool, desaturated forest-plan palette: grey-green paper and ink, muted species
 - **Rule** (rule) and **Soft Rule** (rule-soft): dividers in lists and the facts grid, card borders at rest, table row outlines.
 
 ### Named Rules
-**The Red Pencil Rule.** Vermilion marks; it never paints. It appears as lines, rings, small fills (buttons, the last stop, landing point) or an 8% wash, never as a section or panel background.
+**The Red Pencil Rule.** Vermilion marks; it never paints. It appears as lines, rings, small fills (buttons, the last stop, landing point) or an 8% wash, never as a section or panel background. On any map (hero, callout, live map, empty-state drawing) it means only the selected route and the radius: ring, radius line, radius tag, zone hatch and the selected route's landing point.
 
 **The Closed Legend Rule.** Species tints mean species. They appear in parcels, swatches and chips through the same mapping (molid, brad, fag, stejar/gorun, pin, carpen, other), never as UI chrome. Stejar in text selection is the single sanctioned exception.
 
@@ -274,6 +276,12 @@ Firm, inked and quiet until touched.
 - **Links:** weight 650, a 6% ink wash on hover with a vermilion underline drawn to 35%; the current page carries the full vermilion underline and aria-current.
 - **Mobile:** a 44px bordered hamburger morphs to an X; the nav drops as a sheet with ruled 44px+ rows, revealed by clip-path.
 
+### Stand map (hero illustration)
+- **Parcels:** an authored SVG of subcompartments whose shared edges are quadratic curves, filled with species tints at a 55% ink outline; molid and brad carry a 9px line hatch at 45° and -45°, pin a 12px dot screen, gol (clearing) is sheet.
+- **Terrain:** brown contours under everything (thin and index), a stream and a dash-dot forest road both drawn along parcel limits, never cutting through a parcel's middle.
+- **Lettering:** parcel numbers with species codes in condensed map lettering; toponymy in italic with a 5px sheet halo (paint-order stroke), a short placement swapped in under 900px.
+- **Footprint:** crossed-circle depot, blue-violet routes, sheet-filled landing squares, the dashed vermilion ring over a 42% sheet wash, the dotted radius line and its framed tag.
+
 ### Legend and map furniture
 - **Legend box:** 95% sheet, ink frame, a wide tracked uppercase title over an ink rule, a three-column species grid of 14px swatches (hatched for conifers), route, selected-route and zone signs, terrain signs (contour, stream, dash-dot forest road, gol), a 4-segment ink scale bar, a north arrow, and an italic note that the illustration is synthetic.
 - **Neatline:** a 1.5px ink frame inset 14px with an outer 1px outline, ticks every 10%, and condensed tabular coordinate labels on paper chips (some are dropped under 900px).
@@ -297,8 +305,10 @@ Firm, inked and quiet until touched.
 ### Motion: the survey draw
 - **Eases:** ease `cubic-bezier(.16, 1, .3, 1)` for arrivals, ease-in `cubic-bezier(.5, 0, .75, 0)` for exits, ease-draw `cubic-bezier(.45, 0, .2, 1)` for strokes. Only transform, opacity, stroke offsets and clip-path animate.
 - **Hero, first entry:** the depot pins (0.05s); the radius line draws through a mask (0.25s), then the ring is traced from its tip (0.65s); the zone fades in; routes draw at 50ms steps with pathLength=1; the selected route and landing points follow; the radius tag appears; the cartouche lifts at about 2.05s and the legend at 2.3s. Same-origin returns that are not reloads set `html.intro-seen` and skip the whole sequence.
-- **Between pages:** cross-document view transitions keep the header fixed (its own transition name) while content fades out over 0.14s and rises in over 0.25s.
-- **Live map:** flyToBounds over 0.9s with the overlay pane hidden while flying. After landing, the zone circle grows from zero (500ms, ease-out cubic), the depot pins in, and routes draw with pathLength=1 (0.45s, staggered 15ms, capped at 10). Details panels and table rows rise 8px in sequence.
+- **Between pages:** cross-document view transitions keep the header as its own stable group (view-transition-name site-header) while the root fades out over 0.14s (ease-in) and rises 8px in over 0.25s (ease, 0.05s delay).
+- **Live map, selecting a company:** the details panel replays its rise (8px, 0.45s, transports 0.06s later); the map flies with flyToBounds over 0.9s (padding 36, max zoom 11) with the overlay pane hidden and the new layers held invisible. After landing (moveend, with a 1.4s safety timeout) the zone circle grows from the centre through setRadius (500ms, ease-out cubic), the depot pins in, and routes draw with pathLength=1 (0.45s, 40ms + 15ms each, capped at 10). The footprint settles about 650ms after landing. Table rows rise 8px at 30ms steps (capped at 12).
+- **Row to route:** clicking a row or route flies to that route (padding 48, max zoom 12), again with the overlay hidden in flight; the route turns vermilion at 6px with a stroke transition.
+- **Mobile nav:** the drop sheet is revealed with clip-path (inset 0 0 100% 0 to inset 0 0 -40px 0, 0.4s ease) and hides with visibility after 0.35s; the hamburger bars morph to an X.
 - **Reduced motion:** smooth scrolling is off, view transitions are removed, all durations collapse to 0.01ms with no delays, map moves are instant fits, zone growth and route drawing are skipped, and the spinner slows to 2.4s.
 
 ### Labels and microcopy
@@ -328,3 +338,9 @@ Firm, inked and quiet until touched.
 - **Don't** round sheets; only controls (4px) and small printed marks (2px) have corners.
 - **Don't** word anything as an accusation; a radius or unusual pattern is a starting point for questions, never proof.
 - **Don't** show OSM tiles at full saturation; they stay toned toward map paper so the footprint reads first.
+- **Don't** use rows of icon cards, or glyph icons in place of conventional signs; explanations are legend entries with a drawn symbol.
+- **Don't** give the header glass, blur or translucency; it is opaque map paper with a double ink rule.
+- **Don't** lay a scrim or gradient over a map to make text legible; text sits on its own sheet (cartouche, legend, panel) or carries a paper halo.
+- **Don't** let a volume bar or any gauge run under text; the bar sits on its own line below the figure.
+- **Don't** let map labels or leader lines cross a route or the radius line; place them in open paper.
+- **Don't** show demonstration data without the "Date demonstrative" badge or the legend's "date sintetice" note.
