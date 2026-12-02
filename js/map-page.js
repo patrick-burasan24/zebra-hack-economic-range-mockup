@@ -7,6 +7,8 @@
     const x = new Date(d);
     return isNaN(x) ? esc(d) : x.toLocaleString('ro-RO', { dateStyle: 'medium', timeStyle: 'short' });
   };
+  const plural = (n, one, many) => `${n.toLocaleString('ro-RO')} ${n === 1 ? one : (n % 100 >= 1 && n % 100 <= 19) || n < 20 ? many : `de ${many}`}`;
+  const fmtKm = m => `${(m / 1000).toLocaleString('ro-RO', { maximumFractionDigits: 1 })} km`;
   const fmtVol = v => (v == null ? '—' : `${v.toLocaleString('ro-RO', { maximumFractionDigits: 2 })} m³`);
 
   // ---------- Hartă ----------
@@ -17,16 +19,22 @@
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
+  L.control.scale({ imperial: false, position: 'topright', maxWidth: 120 }).addTo(map);
   const layers = L.featureGroup().addTo(map);
   const STYLE = { color: '#34408f', weight: 2.5, opacity: 0.8, className: 'route' };
   const STYLE_ACTIVE = { color: '#c1401f', weight: 6, opacity: 1 };
   const reduceMotionNow = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mapWrap = document.getElementById('map-wrap');
-  // Cât timp harta zboară, stratul de rute e atenuat (vezi CSS: .map-wrap.flying).
-  map.on('moveend', () => mapWrap.classList.remove('flying'));
+  // Cât timp harta zboară, Leaflet scalează stratul SVG (linii îngroșate): îl ascundem și îl readucem la aterizare.
+  // La aterizare cercul razei e reproiectat explicit, ca să nu rămână un cadru la poziția zoom-ului vechi.
+  let zoneCircle = null;
+  map.on('moveend', () => {
+    if (zoneCircle && zoneCircle._map) zoneCircle.redraw();
+    mapWrap.classList.remove('flying');
+  });
   function fit(bounds, opts) {
-    if (reduceMotionNow()) return map.fitBounds(bounds, { ...opts, animate: false });
     mapWrap.classList.add('flying');
+    if (reduceMotionNow()) return map.fitBounds(bounds, { ...opts, animate: false });
     map.flyToBounds(bounds, { ...opts, duration: 0.9, easeLinearity: 0.2 });
   }
   // Rulează fn după ce harta s-a oprit (cu plasă de siguranță dacă nu există mișcare).
@@ -109,14 +117,14 @@
     status('<span class="spinner"></span> Se încarcă…');
     try {
       const items = await Api.companies(role, search, listCtrl.signal);
-      $('#result-count').textContent = items.length ? `${items.length} rezultate` : '';
-      if (!items.length) return status('Niciun rezultat. <small>Încearcă alt nume sau celălalt tip de companie.</small>');
+      $('#result-count').textContent = items.length ? plural(items.length, 'rezultat', 'rezultate') : '';
+      if (!items.length) return status(`Niciun rezultat. <small>${search ? `Pentru «${esc(search)}» ca ${role}. ` : ''}Încearcă un singur cuvânt din nume sau schimbă rolul.</small>`);
       listEl.innerHTML = items.map((c, i) => `
         <li><button class="company-card${selected && selected.name === c.name ? ' selected' : ''}" data-i="${i}">
           <span class="company-name" translate="no">${esc(c.name)}</span>
           <span class="company-meta">
             <span class="badge badge-${esc(c.role)}">${esc(c.role)}</span>
-            <span>${c.transport_count} transporturi</span>
+            <span>${plural(c.transport_count, 'transport', 'transporturi')}</span>
           </span>
         </button></li>`).join('');
       listEl._items = items;
@@ -133,7 +141,7 @@
       $('#result-count').textContent = '';
       status(`Eroare la încărcare <small>${esc(err.message)}. Verifică cheia API și conexiunea, apoi reîncearcă.</small>
         <button class="btn btn-small" id="retry">Reîncearcă</button>
-        ${cfg.DEMO ? '' : '<button class="btn btn-small btn-ghost" id="use-demo">Folosește date demo</button>'}`, 'error');
+        ${cfg.DEMO ? '' : '<button class="btn btn-small btn-ghost" id="use-demo">Folosește datele demo</button>'}`, 'error');
     }
   }
   listEl.addEventListener('click', e => {
@@ -158,7 +166,7 @@
   // ---------- Selecție companie (/routes) ----------
   function clearSelection() {
     routesCtrl?.abort();
-    selected = null; activeKey = null; routeLayers.clear(); layers.clearLayers();
+    selected = null; activeKey = null; zoneCircle = null; routeLayers.clear(); layers.clearLayers();
     $('#details').hidden = true;
     $('#details-empty').hidden = false;
   }
@@ -182,7 +190,7 @@
       renderTable(routes);
     } catch (err) {
       if (err.name === 'AbortError') return;
-      $('#transports').innerHTML = `<p class="state error">Eroare la încărcare <small>${esc(err.message)}. Selectează din nou compania pentru a reîncerca.</small></p>`;
+      $('#transports').innerHTML = `<p class="state error">Eroare la încărcare <small>${esc(err.message)}. Alege din nou firma ca să reîncerci.</small></p>`;
       drawCompany(c, []);
     } finally {
       $('#map-wrap').classList.remove('loading');
@@ -197,17 +205,18 @@
       <dl class="facts">
         <div><dt>Rol</dt><dd><span class="badge badge-${esc(c.role)}">${esc(c.role)}</span></dd></div>
         <div><dt>Rază</dt><dd>${km ? `${km} km` : '—'}</dd></div>
-        <div><dt>Centru</dt><dd>${c.center ? `<span class="nowrap">${c.center[0].toFixed(4)}° N</span>, <span class="nowrap">${c.center[1].toFixed(4)}° E</span>` : '—'}</dd></div>
+        <div><dt>Centrul activității</dt><dd>${c.center ? `<span class="nowrap">${c.center[0].toFixed(4)}° N</span>, <span class="nowrap">${c.center[1].toFixed(4)}° E</span>` : '—'}</dd></div>
         <div><dt>Ultima activitate</dt><dd>${fmtDate(c.last_activity)}</dd></div>
-        <div><dt>Transporturi</dt><dd>${c.transport_count}</dd></div>
-      </dl>`;
+        <div><dt>Transporturi</dt><dd>${c.transport_count.toLocaleString('ro-RO')}</dd></div>
+      </dl>
+      <p class="fact-note">Raza e o estimare din transporturile declarate în <span translate="no">SUMAL 2.0</span>. Un tipar neobișnuit nu înseamnă, singur, o ilegalitate.</p>`;
   }
 
   // Repornește animația de intrare a unui panou (fără să mute layout-ul).
   function replay(el) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
 
   // Raza „crește” din centru (rAF + setRadius): Leaflet redesenează cercul la fiecare cadru, cu linia și hașura curate.
-  function growZone(circle, R, ms = 750) {
+  function growZone(circle, R, ms = 500) {
     const t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 3);
     circle.setRadius(0);
     (function step(now) {
@@ -222,12 +231,13 @@
     if (c.center && c.radius_meters) {
       const circle = L.circle(c.center, {
         radius: c.radius_meters, color: '#c1401f', weight: 1.6, dashArray: '8 6', fillOpacity: 1, className: 'zone',
-      }).bindTooltip(`Raza de acțiune ≈ ${(c.radius_meters / 1000).toFixed(1)} km`).addTo(layers);
+      }).bindTooltip(`Raza de acțiune ≈ ${fmtKm(c.radius_meters)}`).addTo(layers);
       const marker = L.marker(c.center, {
         keyboard: false,
         icon: L.divIcon({ className: 'depot-icon', iconSize: [24, 24], html: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12h10M12 7v10"/></svg>' }),
       }).bindTooltip('Centrul activității').addTo(layers);
       zone = { circle, marker, radius: c.radius_meters };
+      zoneCircle = circle;
     }
     routes.forEach(r => {
       if (!r.geometry) return;
@@ -246,7 +256,7 @@
 
   // ---------- Tabel transporturi ----------
   function renderTable(routes) {
-    if (!routes.length) { $('#transports').innerHTML = '<p class="state">Niciun transport găsit pentru această companie.</p>'; return; }
+    if (!routes.length) { $('#transports').innerHTML = '<p class="state">Firma nu are transporturi în datele disponibile.</p>'; return; }
     const maxVol = Math.max(...routes.map(r => r.volume || 0)) || 1;
     const totalVol = routes.reduce((t, r) => t + (r.volume || 0), 0);
     routes = [...routes].sort((a, b) => (b.volume || 0) - (a.volume || 0));
@@ -258,11 +268,11 @@
       <div class="table-wrap" id="table-wrap">
         <div class="table-clip">
         <table class="transport-table">
-          <thead><tr><th>Transport</th><th>Aviz</th><th>Specii și volum</th><th>Puncte GPS</th><th>Actualizat</th></tr></thead>
+          <thead><tr><th>Transport</th><th>Nr. aviz</th><th>Specii și volum</th><th>Puncte GPS</th><th>Actualizat</th></tr></thead>
           <tbody>${routes.map((r, i) => `
             <tr data-key="${esc(r.key)}" tabindex="0" style="--n:${i};--pct:${(((r.volume || 0) / maxVol) * 100).toFixed(1)}%">
-              <td data-label="Transport"><div><strong>${esc(r.transport_id)}</strong><span class="vol">${fmtVol(r.volume)}</span></div></td>
-              <td data-label="Aviz" translate="no">${esc(r.notice_id)}</td>
+              <td data-label="Transport"><div><strong>${esc(r.transport_id)}</strong><span class="vol">${fmtVol(r.volume)}</span><span class="vbar" aria-hidden="true"><i></i></span></div></td>
+              <td data-label="Nr. aviz" translate="no">${esc(r.notice_id)}</td>
               <td data-label="Specii"><div>${r.species.map(s => `<span class="chip"><i class="sw sw-${spClass(s.name)}"></i>${esc(s.name)}${s.volume != null ? ` · ${fmtVol(s.volume)}` : ''}</span>`).join(' ') || '—'}</div></td>
               <td data-label="Puncte GPS">${esc(r.point_count)}</td>
               <td data-label="Actualizat">${fmtDate(r.updated_at)}</td>

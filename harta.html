@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hartă · Raza de acțiune a agentului economic</title>
+  <meta name="description" content="Caută o firmă din industria lemnului și vezi pe hartă rutele transporturilor ei, raza de acțiune și fiecare aviz. Date din SUMAL 2.0.">
   <meta name="theme-color" content="#eef1ea">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://unpkg.com">
@@ -20,11 +21,11 @@
 
   <main class="app-layout" id="main">
     <aside class="panel search-panel" aria-label="Căutare companii">
-      <h1 class="panel-title">Caută un agent economic</h1>
-      <p class="panel-sub">Alege tipul firmei și scrie numele. Rutele apar pe hartă.</p>
+      <h1 class="panel-title">Caută o firmă</h1>
+      <p class="panel-sub">Emitentul trimite lemnul, destinatarul îl primește. Alege rolul, apoi scrie numele firmei.</p>
 
       <fieldset class="role-field">
-        <legend>Tip companie</legend>
+        <legend>Rolul firmei</legend>
         <div class="role-switch">
           <label><input type="radio" name="role" value="emitent" checked><span>Emitent</span></label>
           <label><input type="radio" name="role" value="destinatar"><span>Destinatar</span></label>
@@ -45,17 +46,17 @@
       <div id="map-wrap" class="map-wrap">
         <div id="map" role="region" aria-label="Harta rutelor de transport"></div>
         <div class="map-legend" aria-hidden="true">
-          <span><i class="lg-route"></i>Rută</span>
+          <span><i class="lg-route"></i>Rută de transport</span>
           <span><i class="lg-active"></i>Rută selectată</span>
-          <span><i class="lg-zone"></i>Zonă de acoperire</span>
+          <span><i class="lg-zone"></i>Raza de acțiune</span>
         </div>
       </div>
 
       <section class="panel details-panel" aria-live="polite">
         <div id="details-empty" class="empty-hint">
           <svg class="empty-art" viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="32" class="e-zone"/><path d="M60 40l20-16M60 40l-26 10M60 40l6 26" class="e-route"/><circle cx="60" cy="40" r="5" class="e-center"/></svg>
-          <strong>Selectează o companie din listă</strong>
-          <p>Vei vedea pe hartă rutele de transport, zona aproximativă de acțiune și tabelul cu transporturi.</p>
+          <strong>Alege o firmă din listă</strong>
+          <p>Pe hartă îi apar rutele și raza de acțiune. Aici, dedesubt, vezi fiecare transport, cu aviz, specii și volum.</p>
         </div>
         <div id="details" hidden>
           <div id="company-info"></div>

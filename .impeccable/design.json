@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T19:01:09.912Z",
+  "title": "Design System: Raza de acțiune a agentului economic",
+  "extensions": {
+    "colorMeta": {
+      "mark": {
+        "role": "primary",
+        "displayName": "Red Pencil Vermilion",
+        "canonical": "oklch(55.2% 0.171 35)",
+        "tonalRamp": [
+          "oklch(15% 0.056 35)",
+          "oklch(26.4% 0.111 35)",
+          "oklch(37.9% 0.151 35)",
+          "oklch(49.3% 0.17 35)",
+          "oklch(60.7% 0.165 35)",
+          "oklch(72.1% 0.136 35)",
+          "oklch(83.6% 0.088 35)",
+          "oklch(95% 0.028 35)"
+        ]
+      },
+      "mark-hi": {
+        "role": "primary",
+        "displayName": "Pressed Vermilion",
+        "canonical": "oklch(49.4% 0.153 34.8)",
+        "tonalRamp": [
+          "oklch(15% 0.05 34.8)",
+          "oklch(26.4% 0.099 34.8)",
+          "oklch(37.9% 0.135 34.8)",
+          "oklch(49.3% 0.152 34.8)",
+          "oklch(60.7% 0.147 34.8)",
+          "oklch(72.1% 0.121 34.8)",
+          "oklch(83.6% 0.079 34.8)",
+          "oklch(95% 0.025 34.8)"
+        ]
+      },
+      "mark-tint": {
+        "role": "primary",
+        "displayName": "Vermilion Wash",
+        "canonical": "rgba(193, 64, 31, .08)",
+        "tonalRamp": [
+          "oklch(15% 0.056 35)",
+          "oklch(26.4% 0.111 35)",
+          "oklch(37.9% 0.151 35)",
+          "oklch(49.3% 0.17 35)",
+          "oklch(60.7% 0.165 35)",
+          "oklch(72.1% 0.136 35)",
+          "oklch(83.6% 0.088 35)",
+          "oklch(95% 0.028 35)"
+        ]
+      },
+      "route": {
+        "role": "secondary",
+        "displayName": "Surveyor Blue-Violet",
+        "canonical": "oklch(40.8% 0.13 272.7)",
+        "tonalRamp": [
+          "oklch(15% 0.042 272.7)",
+          "oklch(26.4% 0.085 272.7)",
+          "oklch(37.9% 0.115 272.7)",
+          "oklch(49.3% 0.13 272.7)",
+          "oklch(60.7% 0.126 272.7)",
+          "oklch(72.1% 0.104 272.7)",
+          "oklch(83.6% 0.067 272.7)",
+          "oklch(95% 0.021 272.7)"
+        ]
+      },
+      "molid": {
+        "role": "tertiary",
+        "displayName": "Molid",
+        "canonical": "oklch(64.6% 0.054 173.6)",
+        "tonalRamp": [
+          "oklch(15% 0.018 173.6)",
+          "oklch(26.4% 0.035 173.6)",
+          "oklch(37.9% 0.048 173.6)",
+          "oklch(49.3% 0.054 173.6)",
+          "oklch(60.7% 0.052 173.6)",
+          "oklch(72.1% 0.043 173.6)",
+          "oklch(83.6% 0.028 173.6)",
+          "oklch(95% 0.009 173.6)"
+        ]
+      },
+      "brad": {
+        "role": "tertiary",
+        "displayName": "Brad",
+        "canonical": "oklch(71.7% 0.048 170)",
+        "tonalRamp": [
+          "oklch(15% 0.016 170)",
+          "oklch(26.4% 0.032 170)",
+          "oklch(37.9% 0.043 170)",
+          "oklch(49.3% 0.048 170)",
+          "oklch(60.7% 0.047 170)",
+          "oklch(72.1% 0.039 170)",
+          "oklch(83.6% 0.025 170)",
+          "oklch(95% 0.008 170)"
+        ]
+      },
+      "fag": {
+        "role": "tertiary",
+        "displayName": "Fag",
+        "canonical": "oklch(76.9% 0.103 131.6)",
+        "tonalRamp": [
+          "oklch(15% 0.034 131.6)",
+          "oklch(26.4% 0.067 131.6)",
+          "oklch(37.9% 0.092 131.6)",
+          "oklch(49.3% 0.103 131.6)",
+          "oklch(60.7% 0.1 131.6)",
+          "oklch(72.1% 0.082 131.6)",
+          "oklch(83.6% 0.053 131.6)",
+          "oklch(95% 0.017 131.6)"
+        ]
+      },
+      "stejar": {
+        "role": "tertiary",
+        "displayName": "Stejar Ochre",
+        "canonical": "oklch(80.4% 0.108 91.8)",
+        "tonalRamp": [
+          "oklch(15% 0.035 91.8)",
+          "oklch(26.4% 0.07 91.8)",
+          "oklch(37.9% 0.095 91.8)",
+          "oklch(49.3% 0.107 91.8)",
+          "oklch(60.7% 0.104 91.8)",
+          "oklch(72.1% 0.086 91.8)",
+          "oklch(83.6% 0.056 91.8)",
+          "oklch(95% 0.018 91.8)"
+        ]
+      },
+      "pin": {
+        "role": "tertiary",
+        "displayName": "Pin",
+        "canonical": "oklch(70.3% 0.094 128.4)",
+        "tonalRamp": [
+          "oklch(15% 0.03 128.4)",
+          "oklch(26.4% 0.061 128.4)",
+          "oklch(37.9% 0.083 128.4)",
+          "oklch(49.3% 0.093 128.4)",
+          "oklch(60.7% 0.09 128.4)",
+          "oklch(72.1% 0.075 128.4)",
+          "oklch(83.6% 0.048 128.4)",
+          "oklch(95% 0.015 128.4)"
+        ]
+      },
+      "carpen": {
+        "role": "tertiary",
+        "displayName": "Carpen",
+        "canonical": "oklch(82.9% 0.078 127.2)",
+        "tonalRamp": [
+          "oklch(15% 0.025 127.2)",
+          "oklch(26.4% 0.051 127.2)",
+          "oklch(37.9% 0.069 127.2)",
+          "oklch(49.3% 0.078 127.2)",
+          "oklch(60.7% 0.075 127.2)",
+          "oklch(72.1% 0.062 127.2)",
+          "oklch(83.6% 0.041 127.2)",
+          "oklch(95% 0.013 127.2)"
+        ]
+      },
+      "other-species": {
+        "role": "tertiary",
+        "displayName": "Other Species",
+        "canonical": "oklch(84.9% 0.016 136.1)",
+        "tonalRamp": [
+          "oklch(15% 0.005 136.1)",
+          "oklch(26.4% 0.01 136.1)",
+          "oklch(37.9% 0.014 136.1)",
+          "oklch(49.3% 0.016 136.1)",
+          "oklch(60.7% 0.015 136.1)",
+          "oklch(72.1% 0.012 136.1)",
+          "oklch(83.6% 0.008 136.1)",
+          "oklch(95% 0.003 136.1)"
+        ]
+      },
+      "contour": {
+        "role": "tertiary",
+        "displayName": "Contour Brown",
+        "canonical": "oklch(56.7% 0.085 62.8)",
+        "tonalRamp": [
+          "oklch(15% 0.028 62.8)",
+          "oklch(26.4% 0.055 62.8)",
+          "oklch(37.9% 0.075 62.8)",
+          "oklch(49.3% 0.084 62.8)",
+          "oklch(60.7% 0.082 62.8)",
+          "oklch(72.1% 0.068 62.8)",
+          "oklch(83.6% 0.044 62.8)",
+          "oklch(95% 0.014 62.8)"
+        ]
+      },
+      "water": {
+        "role": "tertiary",
+        "displayName": "Stream Blue",
+        "canonical": "oklch(52.3% 0.1 244.2)",
+        "tonalRamp": [
+          "oklch(15% 0.032 244.2)",
+          "oklch(26.4% 0.065 244.2)",
+          "oklch(37.9% 0.089 244.2)",
+          "oklch(49.3% 0.099 244.2)",
+          "oklch(60.7% 0.096 244.2)",
+          "oklch(72.1% 0.08 244.2)",
+          "oklch(83.6% 0.052 244.2)",
+          "oklch(95% 0.016 244.2)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Map Paper",
+        "canonical": "oklch(95.4% 0.01 125.7)",
+        "tonalRamp": [
+          "oklch(15% 0.003 125.7)",
+          "oklch(26.4% 0.006 125.7)",
+          "oklch(37.9% 0.009 125.7)",
+          "oklch(49.3% 0.01 125.7)",
+          "oklch(60.7% 0.009 125.7)",
+          "oklch(72.1% 0.008 125.7)",
+          "oklch(83.6% 0.005 125.7)",
+          "oklch(95% 0.002 125.7)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "oklch(98% 0.005 117.9)",
+        "tonalRamp": [
+          "oklch(15% 0.002 117.9)",
+          "oklch(26.4% 0.003 117.9)",
+          "oklch(37.9% 0.005 117.9)",
+          "oklch(49.3% 0.005 117.9)",
+          "oklch(60.7% 0.005 117.9)",
+          "oklch(72.1% 0.004 117.9)",
+          "oklch(83.6% 0.003 117.9)",
+          "oklch(95% 0.001 117.9)"
+        ]
+      },
+      "field-white": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "oklch(100% 0 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0 89.9)",
+          "oklch(26.4% 0 89.9)",
+          "oklch(37.9% 0 89.9)",
+          "oklch(49.3% 0 89.9)",
+          "oklch(60.7% 0 89.9)",
+          "oklch(72.1% 0 89.9)",
+          "oklch(83.6% 0 89.9)",
+          "oklch(95% 0 89.9)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(24.2% 0.022 158.7)",
+        "tonalRamp": [
+          "oklch(15% 0.007 158.7)",
+          "oklch(26.4% 0.014 158.7)",
+          "oklch(37.9% 0.019 158.7)",
+          "oklch(49.3% 0.021 158.7)",
+          "oklch(60.7% 0.021 158.7)",
+          "oklch(72.1% 0.017 158.7)",
+          "oklch(83.6% 0.011 158.7)",
+          "oklch(95% 0.004 158.7)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(44.3% 0.022 155.2)",
+        "tonalRamp": [
+          "oklch(15% 0.007 155.2)",
+          "oklch(26.4% 0.014 155.2)",
+          "oklch(37.9% 0.019 155.2)",
+          "oklch(49.3% 0.022 155.2)",
+          "oklch(60.7% 0.021 155.2)",
+          "oklch(72.1% 0.017 155.2)",
+          "oklch(83.6% 0.011 155.2)",
+          "oklch(95% 0.004 155.2)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(78.8% 0.016 151.7)",
+        "tonalRamp": [
+          "oklch(15% 0.005 151.7)",
+          "oklch(26.4% 0.01 151.7)",
+          "oklch(37.9% 0.014 151.7)",
+          "oklch(49.3% 0.016 151.7)",
+          "oklch(60.7% 0.015 151.7)",
+          "oklch(72.1% 0.013 151.7)",
+          "oklch(83.6% 0.008 151.7)",
+          "oklch(95% 0.003 151.7)"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "oklch(88.7% 0.012 145.5)",
+        "tonalRamp": [
+          "oklch(15% 0.004 145.5)",
+          "oklch(26.4% 0.008 145.5)",
+          "oklch(37.9% 0.011 145.5)",
+          "oklch(49.3% 0.012 145.5)",
+          "oklch(60.7% 0.012 145.5)",
+          "oklch(72.1% 0.01 145.5)",
+          "oklch(83.6% 0.006 145.5)",
+          "oklch(95% 0.002 145.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Cartouche Title",
+        "purpose": "The cartouche h1 only; wide (wdth 116)."
+      },
+      "headline": {
+        "displayName": "Sheet Headline",
+        "purpose": "Section h2s, closing line, company name; wdth 112."
+      },
+      "title": {
+        "displayName": "Entry Title",
+        "purpose": "h3 in legend entries, itinerary, table heads, insets."
+      },
+      "body": {
+        "displayName": "Reading Text",
+        "purpose": "Paragraphs at 58–60ch; leads and intros in faded ink."
+      },
+      "label": {
+        "displayName": "Tracked Label",
+        "purpose": "Uppercase table headers, fact terms, role badges, mobile row labels."
+      },
+      "map-lettering": {
+        "displayName": "Map Lettering",
+        "purpose": "Condensed parcel numbers, species codes, coordinates, radius tag; italic toponymy with paper halo."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 1px rgba(23, 35, 28, .06), 0 10px 24px -14px rgba(23, 35, 28, .28)",
+        "purpose": "Sheets floating over a map: legend, callout map, selected card, Leaflet controls and tooltips."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 3px rgba(23, 35, 28, .08), 0 18px 34px -16px rgba(23, 35, 28, .36)",
+        "purpose": "Inset hover, mobile nav drop sheet, map loading pill."
+      },
+      {
+        "name": "halo",
+        "value": "0 0 0 3px #f8f9f5, 0 0 0 4.5px <ink | mark | mark-hi>",
+        "purpose": "Button hover and field focus-within; a ring, not a lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Arrivals: lifts, pins, underlines, panel rises, grid-row collapse."
+      },
+      {
+        "name": "ease-in",
+        "value": "cubic-bezier(.5, 0, .75, 0)",
+        "purpose": "Exits: outgoing view transition."
+      },
+      {
+        "name": "ease-draw",
+        "value": "cubic-bezier(.45, 0, .2, 1)",
+        "purpose": "Stroke drawing of routes, radius line and ring (pathLength=1)."
+      },
+      {
+        "name": "hero-survey",
+        "value": "depot .05s → radius line .25s → ring .65s → routes .85s + i·50ms → tag 1.45s → cartouche 2.05s → legend 2.3s",
+        "purpose": "First-entry hero; skipped on same-origin returns via html.intro-seen."
+      },
+      {
+        "name": "view-transition",
+        "value": "out .14s ease-in; in .25s ease +.05s, translateY(8px)",
+        "purpose": "Cross-document page change; header keeps its own transition name."
+      },
+      {
+        "name": "map-flight",
+        "value": "flyToBounds .9s, easeLinearity .2; overlay hidden while flying; zone grows 500ms; routes draw .45s, +15ms each (max 10)",
+        "purpose": "Leaflet move to a footprint or a selected route."
+      },
+      {
+        "name": "table-collapse",
+        "value": "grid-template-rows 1fr → 0fr .45s ease, opacity .3s",
+        "purpose": "Ascunde / Arată transporturile; collapsed table is inert."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations .01ms, no delays, no view transitions, instant fitBounds, no zone growth or route draw, spinner 2.4s",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "app-narrow",
+        "value": "1100px"
+      },
+      {
+        "name": "hero-legend",
+        "value": "1000px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "760px"
+      },
+      {
+        "name": "table-cards",
+        "value": "640px"
+      },
+      {
+        "name": "phone",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Vermilion Button",
+      "kind": "button",
+      "refersTo": "button-mark",
+      "description": "The single primary action that opens the app.",
+      "html": "<button class=\"ds-btn ds-btn-mark\">Intră în aplicație <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: .55em; min-height: 48px; padding: .65rem 1.3rem; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: #fff; font: 700 1rem var(--font); letter-spacing: .01em; cursor: pointer; transition: background-color .18s, border-color .18s, color .18s, box-shadow .25s var(--ease); } .ds-btn:hover { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 4.5px var(--ink); } .ds-btn:active { box-shadow: none; } .ds-btn:focus-visible { outline: 2.5px solid var(--mark); outline-offset: 3px; } .ds-btn svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); } .ds-btn:hover svg { transform: translateX(4px); } .ds-btn-mark { background: var(--mark); border-color: var(--mark); } .ds-btn-mark:hover { background: var(--mark-hi); border-color: var(--mark-hi); box-shadow: 0 0 0 3px var(--sheet), 0 0 0 4.5px var(--mark-hi); }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default inked button (e.g. retry).",
+      "html": "<button class=\"ds-btn\">Reîncearcă</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: .55em; min-height: 48px; padding: .65rem 1.3rem; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: #fff; font: 700 1rem var(--font); letter-spacing: .01em; cursor: pointer; transition: background-color .18s, border-color .18s, color .18s, box-shadow .25s var(--ease); } .ds-btn:hover { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 4.5px var(--ink); } .ds-btn:active { box-shadow: none; } .ds-btn:focus-visible { outline: 2.5px solid var(--mark); outline-offset: 3px; } .ds-btn svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); } .ds-btn:hover svg { transform: translateX(4px); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action, e.g. the table collapse toggle.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">Ascunde transporturile</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: .55em; min-height: 48px; padding: .65rem 1.3rem; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: #fff; font: 700 1rem var(--font); letter-spacing: .01em; cursor: pointer; transition: background-color .18s, border-color .18s, color .18s, box-shadow .25s var(--ease); } .ds-btn:hover { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 4.5px var(--ink); } .ds-btn:active { box-shadow: none; } .ds-btn:focus-visible { outline: 2.5px solid var(--mark); outline-offset: 3px; } .ds-btn svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); } .ds-btn:hover svg { transform: translateX(4px); } .ds-btn-ghost { background: transparent; color: var(--ink); } .ds-btn-ghost:hover { background: var(--ink); color: #fff; }"
+    },
+    {
+      "name": "Role Switch",
+      "kind": "chip",
+      "refersTo": "role-switch-selected",
+      "description": "Segmented emitent / destinatar selector on an ink-bordered track.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Rolul firmei\"><label><input type=\"radio\" name=\"ds-r\" checked><span>Emitent</span></label><label><input type=\"radio\" name=\"ds-r\"><span>Destinatar</span></label></div>",
+      "css": ".ds-seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 3px; background: var(--paper); font-family: var(--font); } .ds-seg label { cursor: pointer; } .ds-seg input { position: absolute; opacity: 0; } .ds-seg span { display: grid; place-items: center; min-height: 40px; padding: 0 .95rem; border-radius: 2px; font-weight: 700; color: var(--ink-2); transition: background-color .25s var(--ease), color .25s; } .ds-seg label:hover span { color: var(--ink); background: rgba(23, 35, 28, .06); } .ds-seg input:checked + span { background: var(--ink); color: #fff; } .ds-seg input:focus-visible + span { outline: 2.5px solid var(--mark); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "White inked field with a vermilion halo on focus.",
+      "html": "<label class=\"ds-field\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M20 20l-4-4\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input type=\"search\" placeholder=\"ex.: SC Lemn SRL…\" aria-label=\"Caută după nume\"></label>",
+      "css": ".ds-field { display: flex; align-items: center; gap: .55rem; border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 0 .85rem; background: #fff; color: var(--ink-2); font-family: var(--font); transition: box-shadow .25s var(--ease); } .ds-field:focus-within { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 4.5px var(--mark); } .ds-field input { border: 0; outline: 0; flex: 1; min-height: 46px; font: inherit; font-size: 1rem; background: none; color: var(--ink); caret-color: var(--mark); }"
+    },
+    {
+      "name": "Company Card",
+      "kind": "card",
+      "refersTo": "company-card",
+      "description": "A result in the company list, with an outlined role badge and transport count.",
+      "html": "<button class=\"ds-card\"><span class=\"ds-card-name\">SC Exemplu Lemn SRL</span><span class=\"ds-card-meta\"><span class=\"ds-badge ds-badge-emitent\">emitent</span><span>24 de transporturi</span></span></button>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: .35rem; width: 280px; text-align: left; padding: .85rem 1rem; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; color: var(--ink); font: 1rem/1.6 var(--font); cursor: pointer; transition: border-color .2s, box-shadow .3s var(--ease); } .ds-card:hover { border-color: var(--ink); } .ds-card:focus-visible { outline: 2.5px solid var(--mark); outline-offset: 3px; } .ds-card:active { border-color: var(--mark); box-shadow: 0 0 0 1.5px var(--mark), var(--shadow); } .ds-card-name { font-weight: 700; } .ds-card-meta { display: flex; align-items: center; gap: .6rem; font-size: .85rem; color: var(--ink-2); font-variant-numeric: tabular-nums; } .ds-badge { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-variation-settings: 'wdth' 110; padding: 1px 7px; border: 1.2px solid currentColor; border-radius: 2px; } .ds-badge-emitent { color: var(--route); }"
+    },
+    {
+      "name": "Species Chips",
+      "kind": "chip",
+      "refersTo": "chip-species",
+      "description": "Species and volume in a transport row; swatch tints follow the closed legend.",
+      "html": "<span class=\"ds-chip\"><i style=\"background:linear-gradient(45deg,transparent 46%,rgba(23,35,28,.3) 46% 54%,transparent 54%) 0 0/5px 5px,var(--mo)\"></i>molid · 12,5 m³</span> <span class=\"ds-chip\"><i style=\"background:var(--fa)\"></i>fag · 8 m³</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1px solid var(--rule); border-radius: 2px; padding: 1px 7px 1px 4px; font: .78rem var(--font); color: var(--ink); white-space: nowrap; } .ds-chip i { width: 11px; height: 11px; border: 1px solid rgba(23, 35, 28, .55); }"
+    },
+    {
+      "name": "Main Navigation",
+      "kind": "nav",
+      "description": "Header links with a vermilion underline drawn from the left; full for the current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"active\" aria-current=\"page\">Introducere</a><a href=\"#\">Hartă / Rază de acțiune</a></nav>",
+      "css": ".ds-nav { display: flex; gap: .3rem; padding: .5rem; background: var(--paper); border-bottom: 1px solid var(--ink); font-family: var(--font); } .ds-nav a { position: relative; color: var(--ink); text-decoration: none; padding: .55rem .85rem; font-weight: 650; border-radius: var(--radius); transition: background-color .18s; } .ds-nav a::after { content: ''; position: absolute; left: .85rem; right: .85rem; bottom: .3rem; height: 2px; background: var(--mark); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); } .ds-nav a:hover { background: rgba(23, 35, 28, .06); } .ds-nav a:hover::after { transform: scaleX(.35); } .ds-nav a.active::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 2.5px solid var(--mark); outline-offset: 3px; }"
+    },
+    {
+      "name": "Transport Row with Volume Bar",
+      "kind": "custom",
+      "refersTo": "transport-row-active",
+      "description": "Table row: hatched volume gauge ending in an ink tick; the active row turns vermilion.",
+      "html": "<div class=\"ds-row\" tabindex=\"0\" style=\"--pct:72%\"><strong>TR-0142</strong><span class=\"ds-vol\">18,4 m³</span><span class=\"ds-vbar\"><i></i></span></div>",
+      "css": ".ds-row { display: block; width: 220px; padding: .65rem .7rem; background: #fff; box-shadow: inset 0 0 0 1px var(--rule-soft); border-radius: 2px; font: .9rem var(--font); color: var(--ink); font-variant-numeric: tabular-nums; cursor: pointer; transition: box-shadow .2s; } .ds-row:hover { box-shadow: inset 0 0 0 1.5px var(--ink); } .ds-row:focus { box-shadow: inset 0 0 0 2px var(--mark); background: var(--mark-tint); outline: none; } .ds-vol { display: block; font-size: .8rem; font-weight: 700; color: var(--route); } .ds-row:focus .ds-vol { color: var(--mark-hi); } .ds-vbar { position: relative; display: block; width: 96px; height: 7px; margin-top: .35rem; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--rule); } .ds-vbar i { position: absolute; inset: 0 auto 0 0; width: var(--pct); background: repeating-linear-gradient(-45deg, var(--route) 0 1.5px, rgba(52, 64, 143, .28) 1.5px 4px); border-right: 1.5px solid var(--ink); } .ds-row:focus .ds-vbar i { background: repeating-linear-gradient(-45deg, var(--mark) 0 1.5px, rgba(193, 64, 31, .3) 1.5px 4px); }"
+    },
+    {
+      "name": "Map Legend",
+      "kind": "custom",
+      "description": "Legend box: wide tracked title, species swatches, route / selected / zone signs, scale bar.",
+      "html": "<aside class=\"ds-legend\"><div class=\"ds-legend-t\">Legendă</div><ul><li><i class=\"ds-sw\" style=\"background:var(--mo)\"></i>Molid</li><li><i class=\"ds-sw\" style=\"background:var(--fa)\"></i>Fag</li><li><i class=\"ds-sw\" style=\"background:var(--st)\"></i>Stejar</li></ul><ul><li><i class=\"ds-mk\" style=\"height:3px;background:var(--route)\"></i>Rută de transport</li><li><i class=\"ds-mk\" style=\"height:5px;background:var(--mark)\"></i>Rută selectată</li><li><i class=\"ds-mk\" style=\"height:14px;border:1.8px dashed var(--mark);border-radius:50%;background:var(--mark-tint)\"></i>Raza de acțiune</li></ul></aside>",
+      "css": ".ds-legend { width: 240px; background: rgba(248, 249, 245, .95); border: 1.5px solid var(--ink); padding: .85rem 1rem .75rem; box-shadow: var(--shadow); font: .8rem var(--font); color: var(--ink); } .ds-legend-t { font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-variation-settings: 'wdth' 120; border-bottom: 1px solid var(--ink); padding-bottom: .45rem; margin-bottom: .6rem; } .ds-legend ul { list-style: none; margin: 0 0 .55rem; padding: 0; display: grid; gap: .25rem; } .ds-legend ul + ul { border-top: 1px solid var(--rule); padding-top: .55rem; } .ds-legend li { display: flex; align-items: center; gap: .45rem; } .ds-sw { width: 14px; height: 14px; border: 1px solid rgba(23, 35, 28, .55); } .ds-mk { display: inline-block; width: 18px; flex: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Harta de amenajament silvic",
+    "overview": "Every surface is a sheet of a Romanian forest management stand map. Parcels are tinted by species, conifers carry hatching, brown contours run under everything, and a company's transport footprint (a depot, its routes, its landing points, its radius) is surveyed over the map in surveyor's blue-violet ink and red pencil. The title block is a cartouche. Explanations are legend entries. Panels are map sheets framed in ink. Nothing here is a generic web card. Each element borrows a device a forester would recognise on a printed plan.\n\nDensity is that of a working plan: thin ink rules, small tracked labels, tabular figures, and generous paper between sheets. The page is calm and factual. It is an instrument, not a campaign. Colour carries map meaning first and decoration never. The one loud colour, vermilion, means \"this one, here, act\". Depth comes from double rules and paper tones, with only two soft shadows for sheets that float above the map.\n\nMotion behaves like a survey being drawn: the depot is pinned, the radius is drawn out like a compass leg, the ring is traced from its tip, routes are inked one by one, and only then does the cartouche lift into place. On the live map, Leaflet flies to the footprint with the overlay hidden, and the zone grows and the routes draw after it lands.",
+    "keyCharacteristics": [
+      "Cool map-paper ground (paper) with lighter sheets (sheet) and white only for fields, cards and table rows.",
+      "Species tints are a closed legend: molid, brad, fag, stejar, pin, carpen, plus a neutral for other species.",
+      "Blue-violet for every route; vermilion for the selected route, the radius, the primary action and focus.",
+      "Archivo variable, with the width axis assigning role: wide for titles, normal for reading, condensed for lettering on the map.",
+      "Square sheets with ink neatlines and double rules; 4px only on controls, 2px on chips and badges.",
+      "Dashed lines mean estimate: the radius ring, the zone swatch, the caveat note.",
+      "A survey-draw motion grammar, with full reduced-motion fallbacks."
+    ],
+    "rules": [
+      {
+        "name": "The Red Pencil Rule",
+        "body": "Vermilion marks; it never paints. It appears as lines, rings, small fills (buttons, the last stop, landing point) or an 8% wash, never as a section or panel background.",
+        "section": "colors"
+      },
+      {
+        "name": "The Closed Legend Rule",
+        "body": "Species tints mean species. They appear in parcels, swatches and chips through the same mapping (molid, brad, fag, stejar/gorun, pin, carpen, other), never as UI chrome. Stejar in text selection is the single sanctioned exception.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Route Ink Rule",
+        "body": "All routes are blue-violet at rest; only the selected one turns vermilion and thickens. Never colour routes by category.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Is Role Rule",
+        "body": "Wide (wdth 108–120) for titles, the brand line and the legend title; normal for reading; condensed (wdth 80–90) for anything lettered on the map. Don't add a second typeface to get contrast.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number a reader compares (counts, coordinates, volumes, scale, dates in lists and tables) is set with tabular-nums.",
+        "section": "typography"
+      },
+      {
+        "name": "The 44px Rule",
+        "body": "Every tap target is at least 44px: buttons are 48px, nav links, footer links and text links 44px, the role segments 40px inside a 3px padded track, and Leaflet zoom buttons 44px on coarse pointers (38px on fine ones).",
+        "section": "layout"
+      },
+      {
+        "name": "The Double Rule",
+        "body": "A framed thing gets a second line, not a shadow. Reach for a shadow only when a sheet sits over the map or responds to the pointer.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dashed Means Estimate Rule",
+        "body": "A dashed vermilion line marks something approximate: the radius ring, the zone swatches, the caveat note's border and the loading spinner. Solid lines are measured or recorded things.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** set every surface on map paper or sheet, framed in ink, with a second rule rather than a shadow (The Double Rule).",
+      "**Do** take symbols from the map's own vocabulary: species squares with hatching, contours, streams, the dashed zone, route lines and a crossed-circle depot.",
+      "**Do** keep vermilion for the selected route, the radius, the single primary action, focus and underlines (The Red Pencil Rule).",
+      "**Do** draw routes in blue-violet and give species their legend tint through the same mapping everywhere (The Closed Legend Rule).",
+      "**Do** use Archivo's width axis for hierarchy and tabular figures for every compared number.",
+      "**Do** dash what is estimated and keep solid lines for recorded data (The Dashed Means Estimate Rule).",
+      "**Do** animate like a survey: pin, draw, trace, then reveal the text, and give every sequence a reduced-motion path.",
+      "**Do** keep tap targets at 44px or more, and label demonstration data as synthetic wherever it appears."
+    ],
+    "donts": [
+      "**Don't** use a green gradient hero, icon-card grids, or generic rounded SaaS cards; the surface is a stand map, not a landing template.",
+      "**Don't** fill large areas with vermilion or use species tints as UI chrome.",
+      "**Don't** colour routes by category or species; one route ink, one selection colour.",
+      "**Don't** introduce a second typeface or system display faces; contrast comes from width and weight within Archivo.",
+      "**Don't** round sheets; only controls (4px) and small printed marks (2px) have corners.",
+      "**Don't** word anything as an accusation; a radius or unusual pattern is a starting point for questions, never proof.",
+      "**Don't** show OSM tiles at full saturation; they stay toned toward map paper so the footprint reads first."
+    ]
+  }
+}
