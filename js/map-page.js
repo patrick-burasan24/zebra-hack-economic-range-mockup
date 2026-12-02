@@ -19,11 +19,39 @@
   }).addTo(map);
   const layers = L.featureGroup().addTo(map);
   const STYLE = { color: '#34408f', weight: 2.5, opacity: 0.8, className: 'route' };
-  const STYLE_ACTIVE = { color: '#d4472a', weight: 6, opacity: 1 };
+  const STYLE_ACTIVE = { color: '#c1401f', weight: 6, opacity: 1 };
   const reduceMotionNow = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fit = (bounds, opts) => reduceMotionNow()
-    ? map.fitBounds(bounds, { ...opts, animate: false })
-    : map.flyToBounds(bounds, { ...opts, duration: 0.9, easeLinearity: 0.2 });
+  const mapWrap = document.getElementById('map-wrap');
+  // Cât timp harta zboară, stratul de rute e atenuat (vezi CSS: .map-wrap.flying).
+  map.on('moveend', () => mapWrap.classList.remove('flying'));
+  function fit(bounds, opts) {
+    if (reduceMotionNow()) return map.fitBounds(bounds, { ...opts, animate: false });
+    mapWrap.classList.add('flying');
+    map.flyToBounds(bounds, { ...opts, duration: 0.9, easeLinearity: 0.2 });
+  }
+  // Rulează fn după ce harta s-a oprit (cu plasă de siguranță dacă nu există mișcare).
+  function afterMove(fn) {
+    let done = false;
+    const go = () => { if (done) return; done = true; map.off('moveend', go); fn(); };
+    map.on('moveend', go);
+    setTimeout(go, 1400);
+  }
+  // Desenează rutele noi după aterizare: pathLength=1 face animația independentă de lungimea pe ecran.
+  function drawIn(zone) {
+    mapWrap.classList.remove('pending');
+    if (reduceMotionNow()) return;
+    if (zone) growZone(zone.circle, zone.radius);
+    if (zone && zone.marker.getElement()) zone.marker.getElement().classList.add('pin-in');
+    let i = 0;
+    routeLayers.forEach(l => l.eachLayer(p => {
+      const el = p.getElement && p.getElement();
+      if (!el) return;
+      el.setAttribute('pathLength', '1');
+      el.style.setProperty('--n', i++);
+      el.classList.add('drawing');
+      el.addEventListener('animationend', () => { el.classList.remove('drawing'); el.removeAttribute('pathLength'); }, { once: true });
+    }));
+  }
   // Specie -> clasă de culoare (aceleași nuanțe ca în legenda hărții de amenajament)
   const SPECIES = { molid: 'mo', brad: 'br', fag: 'fa', stejar: 'st', gorun: 'st', pin: 'pi', carpen: 'ca' };
   const spClass = n => {
@@ -178,15 +206,28 @@
   // Repornește animația de intrare a unui panou (fără să mute layout-ul).
   function replay(el) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
 
+  // Raza „crește” din centru (rAF + setRadius): Leaflet redesenează cercul la fiecare cadru, cu linia și hașura curate.
+  function growZone(circle, R, ms = 750) {
+    const t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 3);
+    circle.setRadius(0);
+    (function step(now) {
+      const t = Math.min(1, (now - t0) / ms);
+      circle.setRadius(R * ease(t));
+      if (t < 1 && circle._map) requestAnimationFrame(step);
+    })(t0);
+  }
+
   function drawCompany(c, routes) {
+    let zone = null;
     if (c.center && c.radius_meters) {
-      L.circle(c.center, {
-        radius: c.radius_meters, color: '#d4472a', weight: 1.6, dashArray: '8 6', fillOpacity: 1, className: 'zone',
+      const circle = L.circle(c.center, {
+        radius: c.radius_meters, color: '#c1401f', weight: 1.6, dashArray: '8 6', fillOpacity: 1, className: 'zone',
       }).bindTooltip(`Raza de acțiune ≈ ${(c.radius_meters / 1000).toFixed(1)} km`).addTo(layers);
-      L.marker(c.center, {
+      const marker = L.marker(c.center, {
         keyboard: false,
         icon: L.divIcon({ className: 'depot-icon', iconSize: [24, 24], html: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12h10M12 7v10"/></svg>' }),
       }).bindTooltip('Centrul activității').addTo(layers);
+      zone = { circle, marker, radius: c.radius_meters };
     }
     routes.forEach(r => {
       if (!r.geometry) return;
@@ -197,7 +238,10 @@
       routeLayers.set(r.key, layer);
     });
     const b = layers.getBounds();
-    if (b.isValid()) fit(b, { padding: [36, 36], maxZoom: 11 });
+    if (!b.isValid()) return;
+    mapWrap.classList.add('pending');
+    afterMove(() => drawIn(zone));
+    fit(b, { padding: [36, 36], maxZoom: 11 });
   }
 
   // ---------- Tabel transporturi ----------
