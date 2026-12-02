@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "text-occlusion",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T18:04:20.629Z",
+        "reason": "agent decision: decorative aria-hidden parcel labels of the illustrative stand map sit under the cartouche and legend by design (direction contract FIRST VIEWPORT)"
+      }
+    ]
+  }
+}

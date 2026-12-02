@@ -1,0 +1,5 @@
+# Skill-uri și setări locale Claude Code (instalate cu npx skills / plugin)
+.agents/
+.claude/
+skills-lock.json
+.codex/
